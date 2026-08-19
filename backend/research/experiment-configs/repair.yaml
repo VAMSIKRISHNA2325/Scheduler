@@ -1,0 +1,46 @@
+schemaVersion: "1.0"
+experimentId: "m15-repair-comparison"
+baseProblem: "builtin://target"
+solverTimeLimitSeconds: 3
+solverSearchWorkers: 1
+comparisonToleranceBp: 1000
+scenarios:
+  - id: "machine-breakdown-90m"
+    sourceOrderLoad: 30
+    disruption:
+      id: "research-machine-breakdown"
+      type: "MACHINE_BREAKDOWN"
+      startMinute: 30
+      endMinute: 120
+      machineId: "target-machine-0"
+  - id: "planned-maintenance-60m"
+    sourceOrderLoad: 30
+    disruption:
+      id: "research-planned-maintenance"
+      type: "PLANNED_MAINTENANCE"
+      startMinute: 45
+      endMinute: 105
+      machineId: "target-machine-1"
+  - id: "worker-absence-90m"
+    sourceOrderLoad: 30
+    disruption:
+      id: "research-worker-absence"
+      type: "WORKER_ABSENCE"
+      startMinute: 30
+      endMinute: 120
+      workerId: "target-worker-0"
+  - id: "material-delay-120m"
+    sourceOrderLoad: 30
+    disruption:
+      id: "research-material-delay"
+      type: "MATERIAL_DELAY"
+      startMinute: 30
+      orderId: "target-order-00"
+      newMaterialReadyMinute: 120
+  - id: "urgent-order-arrival"
+    sourceOrderLoad: 29
+    disruption:
+      id: "research-urgent-order"
+      type: "URGENT_ORDER"
+      startMinute: 50
+      orderId: "target-order-29"

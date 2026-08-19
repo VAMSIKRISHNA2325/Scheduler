@@ -1,0 +1,12 @@
+{
+  "baseProblem": "builtin://target",
+  "baseProblemSha256": "14c70a59cc55e26df560f80904f7599d4e10ddf24ef8140c202186fd791ed9bf",
+  "configurationSha256": "06209ffe304f8469e44cde5a6e52235af76ece8233b6783cf791338c146a1c9d",
+  "experimentId": "m15-repair-comparison",
+  "gitSha": "UNAVAILABLE",
+  "ortoolsVersion": "9.15.6755",
+  "rowCount": 10,
+  "schemaVersion": "1.0",
+  "serviceVersion": "0.1.0",
+  "status": "COMPLETE"
+}

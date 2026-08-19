@@ -1,0 +1,113 @@
+{
+  "expected": {
+    "candidateCount": 1,
+    "precheckFeasible": true
+  },
+  "fixtureVersion": "1.0",
+  "name": "frozen_operation",
+  "problem": {
+    "algorithm": "HUMAN_CENTRIC_OPTIMIZED",
+    "machines": [
+      {
+        "availability": [
+          {
+            "end": 480,
+            "kind": "REGULAR",
+            "start": 0
+          }
+        ],
+        "code": "M-01",
+        "hourlyCostPaise": 60000,
+        "id": "machine-1"
+      }
+    ],
+    "metadata": {
+      "currentMinute": 0,
+      "horizonMinutes": 480,
+      "planningStartUtc": "2026-08-10T00:00:00Z",
+      "problemId": "fixture-11-frozen_operation",
+      "schemaVersion": "1.0",
+      "timezone": "Asia/Kolkata"
+    },
+    "orders": [
+      {
+        "code": "O-01",
+        "dueMinute": 240,
+        "id": "order-1",
+        "latePenaltyPaisePerMinute": 100,
+        "materialReadyMinute": 0,
+        "operations": [
+          {
+            "code": "CUT",
+            "id": "operation-1",
+            "machineOptions": [
+              {
+                "machineId": "machine-1",
+                "processingMinutes": 50,
+                "setupMinutes": 10
+              }
+            ],
+            "requiredCertifications": [
+              "SAFE"
+            ],
+            "requiredSkills": {
+              "CUT": 2
+            },
+            "riskScore": 2,
+            "sequenceNo": 1
+          }
+        ],
+        "priority": 3,
+        "quantity": 1,
+        "releaseMinute": 0
+      }
+    ],
+    "previousSchedule": {
+      "assignments": [
+        {
+          "end": 60,
+          "executionStatus": "PENDING",
+          "frozen": true,
+          "machineId": "machine-1",
+          "operationId": "operation-1",
+          "processingMinutes": 50,
+          "setupMinutes": 10,
+          "start": 0,
+          "workerId": "worker-1"
+        }
+      ],
+      "scheduleRunId": "prior-run-1",
+      "schemaVersion": "1.0"
+    },
+    "schemaVersion": "1.0",
+    "solver": {
+      "randomSeed": 12345,
+      "searchWorkers": 1,
+      "timeLimitSeconds": 20
+    },
+    "workers": [
+      {
+        "availability": [
+          {
+            "end": 480,
+            "kind": "REGULAR",
+            "start": 0
+          }
+        ],
+        "certifications": [
+          "SAFE"
+        ],
+        "code": "W-01",
+        "hourlyCostPaise": 30000,
+        "id": "worker-1",
+        "maxOvertimeMinutes": 0,
+        "regularCapacityMinutes": 480,
+        "riskExposureLimit": 480,
+        "skills": {
+          "CUT": 3
+        }
+      }
+    ]
+  },
+  "purpose": "Frozen prior assignment."
+}

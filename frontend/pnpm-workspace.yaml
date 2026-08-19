@@ -1,0 +1,13 @@
+allowBuilds:
+  # ESLint's resolver uses this native package; the exact lockfile version is reviewed.
+  unrs-resolver: true
+minimumReleaseAgeExclude:
+  - "@testing-library/jest-dom@7.0.1"
+  # Security release for GHSA-5p4m-2wfm-xmqj in the OpenAPI generator dependency graph.
+  - js-yaml@4.3.1
+  - lucide-react@1.31.0
+overrides:
+  js-yaml: 4.3.1
+peerDependencyRules:
+  allowedVersions:
+    "openapi-typescript@7>typescript": "6"

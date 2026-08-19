@@ -1,0 +1,102 @@
+{
+  "baseProblem": "builtin://target",
+  "baseProblemSha256": "14c70a59cc55e26df560f80904f7599d4e10ddf24ef8140c202186fd791ed9bf",
+  "configuration": {
+    "baseProblem": "builtin://target",
+    "baseSeed": 20260810,
+    "experimentId": "m15-selected-triangular",
+    "methods": [
+      {
+        "algorithm": "FCFS",
+        "name": "FCFS",
+        "objectiveMode": null
+      },
+      {
+        "algorithm": "SPT",
+        "name": "SPT",
+        "objectiveMode": null
+      },
+      {
+        "algorithm": "EDD",
+        "name": "EDD",
+        "objectiveMode": null
+      },
+      {
+        "algorithm": "CRITICAL_RATIO",
+        "name": "CRITICAL_RATIO",
+        "objectiveMode": null
+      },
+      {
+        "algorithm": "CP_SAT",
+        "name": "MACHINE_CP_SAT",
+        "objectiveMode": "DELIVERY_FIRST"
+      },
+      {
+        "algorithm": "CP_SAT",
+        "name": "BALANCED_CP_SAT",
+        "objectiveMode": "BALANCED"
+      },
+      {
+        "algorithm": "CP_SAT",
+        "name": "WORKER_CP_SAT",
+        "objectiveMode": "HUMAN_FIRST"
+      }
+    ],
+    "scenarios": [
+      {
+        "dueTightness": "tight",
+        "id": "load10-tight",
+        "orderLoad": 10,
+        "queueAllowanceMinutes": 60,
+        "workerAvailabilityBp": 10000
+      },
+      {
+        "dueTightness": "loose",
+        "id": "load10-loose",
+        "orderLoad": 10,
+        "queueAllowanceMinutes": 60,
+        "workerAvailabilityBp": 10000
+      },
+      {
+        "dueTightness": "tight",
+        "id": "load30-tight",
+        "orderLoad": 30,
+        "queueAllowanceMinutes": 60,
+        "workerAvailabilityBp": 10000
+      },
+      {
+        "dueTightness": "loose",
+        "id": "load30-loose",
+        "orderLoad": 30,
+        "queueAllowanceMinutes": 60,
+        "workerAvailabilityBp": 10000
+      }
+    ],
+    "schemaVersion": "1.0",
+    "simulation": {
+      "baseSeed": 20260810,
+      "executionPolicy": "FOLLOW_PLANNED_RESOURCE_ASSIGNMENT",
+      "fixedDisruptions": [],
+      "processingCvBp": 1500,
+      "processingDistribution": "TRIANGULAR",
+      "replications": 5,
+      "reworkDurationFactorBp": 5000,
+      "reworkProbabilityBp": 0,
+      "schemaVersion": "1.0",
+      "triangularMaxFactorBp": 13000,
+      "triangularMinFactorBp": 8000,
+      "triangularModeFactorBp": 10000
+    },
+    "solverSearchWorkers": 1,
+    "solverTimeLimitSeconds": 3
+  },
+  "configurationSha256": "6bd0623442ca1d8751abfffbb1a045a65983124ab8482fee57dccf75cbd14221",
+  "experimentId": "m15-selected-triangular",
+  "gitSha": "UNAVAILABLE",
+  "ortoolsVersion": "9.15.6755",
+  "rowCount": 140,
+  "schemaVersion": "1.0",
+  "serviceVersion": "0.1.0",
+  "simpyVersion": "4.1.2",
+  "status": "COMPLETE"
+}

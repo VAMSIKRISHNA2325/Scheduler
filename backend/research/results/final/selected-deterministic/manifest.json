@@ -1,0 +1,102 @@
+{
+  "baseProblem": "builtin://target",
+  "baseProblemSha256": "14c70a59cc55e26df560f80904f7599d4e10ddf24ef8140c202186fd791ed9bf",
+  "configuration": {
+    "baseProblem": "builtin://target",
+    "baseSeed": 20260810,
+    "experimentId": "m15-selected-deterministic",
+    "methods": [
+      {
+        "algorithm": "FCFS",
+        "name": "FCFS",
+        "objectiveMode": null
+      },
+      {
+        "algorithm": "SPT",
+        "name": "SPT",
+        "objectiveMode": null
+      },
+      {
+        "algorithm": "EDD",
+        "name": "EDD",
+        "objectiveMode": null
+      },
+      {
+        "algorithm": "CRITICAL_RATIO",
+        "name": "CRITICAL_RATIO",
+        "objectiveMode": null
+      },
+      {
+        "algorithm": "CP_SAT",
+        "name": "MACHINE_CP_SAT",
+        "objectiveMode": "DELIVERY_FIRST"
+      },
+      {
+        "algorithm": "CP_SAT",
+        "name": "BALANCED_CP_SAT",
+        "objectiveMode": "BALANCED"
+      },
+      {
+        "algorithm": "CP_SAT",
+        "name": "WORKER_CP_SAT",
+        "objectiveMode": "HUMAN_FIRST"
+      }
+    ],
+    "scenarios": [
+      {
+        "dueTightness": "tight",
+        "id": "load10-tight",
+        "orderLoad": 10,
+        "queueAllowanceMinutes": 60,
+        "workerAvailabilityBp": 10000
+      },
+      {
+        "dueTightness": "loose",
+        "id": "load10-loose",
+        "orderLoad": 10,
+        "queueAllowanceMinutes": 60,
+        "workerAvailabilityBp": 10000
+      },
+      {
+        "dueTightness": "tight",
+        "id": "load30-tight",
+        "orderLoad": 30,
+        "queueAllowanceMinutes": 60,
+        "workerAvailabilityBp": 10000
+      },
+      {
+        "dueTightness": "loose",
+        "id": "load30-loose",
+        "orderLoad": 30,
+        "queueAllowanceMinutes": 60,
+        "workerAvailabilityBp": 10000
+      }
+    ],
+    "schemaVersion": "1.0",
+    "simulation": {
+      "baseSeed": 20260810,
+      "executionPolicy": "FOLLOW_PLANNED_RESOURCE_ASSIGNMENT",
+      "fixedDisruptions": [],
+      "processingCvBp": 0,
+      "processingDistribution": "DETERMINISTIC",
+      "replications": 5,
+      "reworkDurationFactorBp": 5000,
+      "reworkProbabilityBp": 0,
+      "schemaVersion": "1.0",
+      "triangularMaxFactorBp": 13000,
+      "triangularMinFactorBp": 8000,
+      "triangularModeFactorBp": 10000
+    },
+    "solverSearchWorkers": 1,
+    "solverTimeLimitSeconds": 3
+  },
+  "configurationSha256": "c9ddf26da6af22a0c1bde5c49c4d11ede96fc9864388e22d8be2930d813e32a3",
+  "experimentId": "m15-selected-deterministic",
+  "gitSha": "UNAVAILABLE",
+  "ortoolsVersion": "9.15.6755",
+  "rowCount": 140,
+  "schemaVersion": "1.0",
+  "serviceVersion": "0.1.0",
+  "simpyVersion": "4.1.2",
+  "status": "COMPLETE"
+}

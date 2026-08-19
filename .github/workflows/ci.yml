@@ -1,0 +1,252 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  boundaries:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python scripts/verify_repository_boundaries.py
+
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: python -m pip install -r requirements-dev.txt
+        working-directory: backend
+      - run: ruff check .
+        working-directory: backend
+      - run: ruff format --check .
+        working-directory: backend
+      - run: mypy app tests
+        working-directory: backend
+      - run: pytest -q --cov=app --cov-report=term-missing
+        working-directory: backend
+      - run: python scripts/benchmark_solver.py --fixture target --time-limit 20
+        working-directory: backend
+      - run: python scripts/generate_analytical_fixtures.py --check
+        working-directory: backend
+      - run: python scripts/run_experiments.py --config research/experiment-configs/smoke.yaml --output /tmp/hc-scheduler-m7-smoke --smoke
+        working-directory: backend
+      - run: python -m scripts.export_openapi --check
+        working-directory: backend
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+        working-directory: frontend
+      - run: pnpm format:check
+        working-directory: frontend
+      - run: pnpm lint
+        working-directory: frontend
+      - run: pnpm typecheck
+        working-directory: frontend
+      - run: pnpm test
+        working-directory: frontend
+      - run: pnpm api:check
+        working-directory: frontend
+      - run: pnpm build
+        working-directory: frontend
+      - run: pnpm exec playwright install --with-deps chromium
+        working-directory: frontend
+      - run: pnpm test:e2e
+        working-directory: frontend
+
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: python -m pip install -r requirements.txt
+        working-directory: backend
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.113.0
+      - run: supabase start
+        working-directory: backend
+      - run: supabase db reset
+        working-directory: backend
+      - run: supabase test db
+        working-directory: backend
+      - run: python scripts/verify_schema.py
+        working-directory: backend
+      - run: supabase migration list --local
+        working-directory: backend
+      - run: supabase db reset
+        working-directory: backend
+      - run: python scripts/verify_schema.py
+        working-directory: backend
+
+  contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - run: python -m pip install -r requirements.txt
+        working-directory: backend
+      - run: python -m scripts.export_openapi --check
+        working-directory: backend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+        working-directory: frontend
+      - run: pnpm api:check
+        working-directory: frontend
+
+  security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: python -m pip install -r requirements-dev.txt
+        working-directory: backend
+      - run: pip-audit -r requirements.txt
+        working-directory: backend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+        working-directory: frontend
+      - run: pnpm audit --audit-level high
+        working-directory: frontend
+      - run: python scripts/verify_repository_boundaries.py
+
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: python -m pip install -r requirements-dev.txt
+        working-directory: backend
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: pnpm
+          cache-dependency-path: frontend/pnpm-lock.yaml
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+        working-directory: frontend
+      - uses: supabase/setup-cli@v1
+        with:
+          version: 2.113.0
+      - run: supabase start
+        working-directory: backend
+      - run: supabase db reset
+        working-directory: backend
+      - name: Configure isolated local integration environment
+        shell: bash
+        working-directory: backend
+        run: |
+          supabase status -o env > /tmp/supabase-status.env
+          set -a
+          source /tmp/supabase-status.env
+          set +a
+          publishable_key="${PUBLISHABLE_KEY:-${ANON_KEY}}"
+          secret_key="${SECRET_KEY:-${SERVICE_ROLE_KEY}}"
+          {
+            echo "APP_ENV=test"
+            echo "DATABASE_URL=${DB_URL}"
+            echo "SUPABASE_URL=${API_URL}"
+            echo "SUPABASE_PUBLISHABLE_KEY=${publishable_key}"
+            echo "SUPABASE_SECRET_KEY=${secret_key}"
+            echo "SUPABASE_JWKS_URL=${API_URL}/auth/v1/.well-known/jwks.json"
+            echo "SUPABASE_JWT_ISSUER=${API_URL}/auth/v1"
+            echo "FRONTEND_ORIGINS=http://127.0.0.1:3000"
+            echo "DEMO_SEED_ALLOWED=true"
+            echo "DEMO_ADMIN_EMAIL=ci-admin@example.test"
+            echo "DEMO_ADMIN_PASSWORD=LocalCiAdminPassword1!"
+            echo "DEMO_PLANNER_EMAIL=ci-planner@example.test"
+            echo "DEMO_PLANNER_PASSWORD=LocalCiPlannerPassword1!"
+            echo "DEMO_VIEWER_EMAIL=ci-viewer@example.test"
+            echo "DEMO_VIEWER_PASSWORD=LocalCiViewerPassword1!"
+            echo "E2E_ADMIN_EMAIL=ci-admin@example.test"
+            echo "E2E_ADMIN_PASSWORD=LocalCiAdminPassword1!"
+            echo "E2E_PLANNER_EMAIL=ci-planner@example.test"
+            echo "E2E_PLANNER_PASSWORD=LocalCiPlannerPassword1!"
+            echo "E2E_VIEWER_EMAIL=ci-viewer@example.test"
+            echo "E2E_VIEWER_PASSWORD=LocalCiViewerPassword1!"
+            echo "NEXT_PUBLIC_APP_ENV=production"
+            echo "NEXT_PUBLIC_API_BASE_URL=http://127.0.0.1:8000/api/v1"
+            echo "NEXT_PUBLIC_SUPABASE_URL=${API_URL}"
+            echo "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${publishable_key}"
+          } >> "${GITHUB_ENV}"
+      - run: python scripts/seed_demo.py
+        working-directory: backend
+      - run: python scripts/m8_local_auth_rls_smoke.py
+        working-directory: backend
+      - run: python scripts/m9_local_persistence_smoke.py
+        working-directory: backend
+      - name: Start FastAPI and verify readiness
+        shell: bash
+        working-directory: backend
+        run: |
+          python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 > /tmp/backend.log 2>&1 &
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:8000/health > /dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl --fail --silent http://127.0.0.1:8000/ready > /dev/null
+      - run: pnpm build
+        working-directory: frontend
+      - run: pnpm exec playwright install --with-deps chromium
+        working-directory: frontend
+      - run: pnpm test:e2e
+        working-directory: frontend
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: integration-diagnostics
+          path: |
+            /tmp/backend.log
+            frontend/playwright-report
+      - run: supabase stop --no-backup
+        if: always()
+        working-directory: backend

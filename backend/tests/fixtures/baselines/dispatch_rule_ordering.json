@@ -1,0 +1,113 @@
+{
+  "expectedOperationOrder": {
+    "CRITICAL_RATIO": ["operation-d", "operation-c", "operation-a", "operation-b"],
+    "EDD": ["operation-c", "operation-d", "operation-b", "operation-a"],
+    "FCFS": ["operation-a", "operation-b", "operation-c", "operation-d"],
+    "SPT": ["operation-b", "operation-c", "operation-a", "operation-d"]
+  },
+  "fixtureVersion": "1.0",
+  "problem": {
+    "algorithm": "FCFS",
+    "machines": [
+      {
+        "availability": [{"end": 500, "kind": "REGULAR", "start": 0}],
+        "code": "M-01",
+        "id": "machine-1"
+      }
+    ],
+    "metadata": {
+      "currentMinute": 0,
+      "horizonMinutes": 500,
+      "planningStartUtc": "2026-08-10T00:00:00Z",
+      "problemId": "baseline-dispatch-ordering",
+      "schemaVersion": "1.0",
+      "timezone": "Asia/Kolkata"
+    },
+    "orders": [
+      {
+        "code": "A",
+        "dueMinute": 300,
+        "id": "order-a",
+        "operations": [
+          {
+            "code": "A-OP",
+            "id": "operation-a",
+            "machineOptions": [
+              {"machineId": "machine-1", "processingMinutes": 30, "setupMinutes": 0}
+            ],
+            "requiredSkills": {"CUT": 1},
+            "sequenceNo": 1
+          }
+        ],
+        "priority": 1,
+        "quantity": 1
+      },
+      {
+        "code": "B",
+        "dueMinute": 200,
+        "id": "order-b",
+        "operations": [
+          {
+            "code": "B-OP",
+            "id": "operation-b",
+            "machineOptions": [
+              {"machineId": "machine-1", "processingMinutes": 10, "setupMinutes": 0}
+            ],
+            "requiredSkills": {"CUT": 1},
+            "sequenceNo": 1
+          }
+        ],
+        "priority": 1,
+        "quantity": 1
+      },
+      {
+        "code": "C",
+        "dueMinute": 50,
+        "id": "order-c",
+        "operations": [
+          {
+            "code": "C-OP",
+            "id": "operation-c",
+            "machineOptions": [
+              {"machineId": "machine-1", "processingMinutes": 20, "setupMinutes": 0}
+            ],
+            "requiredSkills": {"CUT": 1},
+            "sequenceNo": 1
+          }
+        ],
+        "priority": 5,
+        "quantity": 1
+      },
+      {
+        "code": "D",
+        "dueMinute": 60,
+        "id": "order-d",
+        "operations": [
+          {
+            "code": "D-OP",
+            "id": "operation-d",
+            "machineOptions": [
+              {"machineId": "machine-1", "processingMinutes": 100, "setupMinutes": 0}
+            ],
+            "requiredSkills": {"CUT": 1},
+            "sequenceNo": 1
+          }
+        ],
+        "priority": 2,
+        "quantity": 1
+      }
+    ],
+    "schemaVersion": "1.0",
+    "solver": {"randomSeed": 12345, "searchWorkers": 1, "timeLimitSeconds": 20},
+    "workers": [
+      {
+        "availability": [{"end": 500, "kind": "REGULAR", "start": 0}],
+        "code": "W-01",
+        "id": "worker-1",
+        "regularCapacityMinutes": 500,
+        "riskExposureLimit": 500,
+        "skills": {"CUT": 3}
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+experiment_id,scenario_id,disruption_type,repair_policy,source_order_load,recovery_order_load,solver_status,solver_time_ms,recommended_policy,comparable_objective,makespan_minutes,total_tardiness_minutes,on_time_rate_bp,overtime_minutes,workload_range_bp,risk_exposure_excess,changed_operations,machine_changes,worker_changes,start_shift_minutes,unaffected_changes,service_version,ortools_version,git_sha,error_code,error_message
+m15-repair-comparison,machine-breakdown-90m,MACHINE_BREAKDOWN,LOCAL_REPAIR,30,30,FEASIBLE,3001.294,LOCAL_REPAIR,26885680,602,163,8333,0,312,0,40,0,2,15771,0,0.1.0,9.15.6755,UNAVAILABLE,,
+m15-repair-comparison,machine-breakdown-90m,MACHINE_BREAKDOWN,FULL_FUTURE,30,30,FEASIBLE,3000.96,LOCAL_REPAIR,26864037,601,167,8666,0,306,0,40,0,2,15839,0,0.1.0,9.15.6755,UNAVAILABLE,,
+m15-repair-comparison,planned-maintenance-60m,PLANNED_MAINTENANCE,LOCAL_REPAIR,30,30,OPTIMAL,578.313,LOCAL_REPAIR,26293469,571,35,9000,0,298,0,24,0,1,9645,0,0.1.0,9.15.6755,UNAVAILABLE,,
+m15-repair-comparison,planned-maintenance-60m,PLANNED_MAINTENANCE,FULL_FUTURE,30,30,FEASIBLE,3001.26,LOCAL_REPAIR,26299616,570,70,9000,0,312,0,24,0,0,9683,0,0.1.0,9.15.6755,UNAVAILABLE,,
+m15-repair-comparison,worker-absence-90m,WORKER_ABSENCE,LOCAL_REPAIR,30,30,OPTIMAL,44.238,LOCAL_REPAIR,25576800,489,0,10000,0,523,0,4,0,4,0,0,0.1.0,9.15.6755,UNAVAILABLE,,
+m15-repair-comparison,worker-absence-90m,WORKER_ABSENCE,FULL_FUTURE,30,30,FEASIBLE,3001.202,LOCAL_REPAIR,27496366,543,15,9666,0,312,0,20,0,1,7448,0,0.1.0,9.15.6755,UNAVAILABLE,,
+m15-repair-comparison,material-delay-120m,MATERIAL_DELAY,LOCAL_REPAIR,30,30,OPTIMAL,6.925,LOCAL_REPAIR,25267893,500,0,10000,0,278,0,5,0,2,2104,0,0.1.0,9.15.6755,UNAVAILABLE,,
+m15-repair-comparison,material-delay-120m,MATERIAL_DELAY,FULL_FUTURE,30,30,FEASIBLE,3007.664,LOCAL_REPAIR,25275093,500,0,10000,0,312,0,5,0,0,2104,0,0.1.0,9.15.6755,UNAVAILABLE,,
+m15-repair-comparison,urgent-order-arrival,URGENT_ORDER,LOCAL_REPAIR,29,30,OPTIMAL,3.867,LOCAL_REPAIR,25312200,489,0,10000,0,312,0,5,0,0,0,0,0.1.0,9.15.6755,UNAVAILABLE,,
+m15-repair-comparison,urgent-order-arrival,URGENT_ORDER,FULL_FUTURE,29,30,FEASIBLE,3001.777,LOCAL_REPAIR,25312200,489,0,10000,0,312,0,5,0,0,0,0,0.1.0,9.15.6755,UNAVAILABLE,,

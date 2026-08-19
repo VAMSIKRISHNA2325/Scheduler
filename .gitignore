@@ -1,0 +1,42 @@
+# Environment and credentials
+.env
+.env.*
+!.env.example
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+
+# Node / Next.js / Playwright
+node_modules/
+.pnpm-store/
+.next/
+out/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+.vercel/
+
+# Supabase local state
+backend/supabase/.branches/
+backend/supabase/.temp/
+
+# Research output (keep committed configs and placeholders)
+backend/research/results/*
+!backend/research/results/.gitkeep
+!backend/research/results/final/
+!backend/research/results/final/**
+
+# Editors / operating systems
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

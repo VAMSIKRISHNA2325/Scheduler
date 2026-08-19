@@ -1,0 +1,8 @@
+method,accepted_rows,mean_makespan_minutes,mean_total_tardiness_minutes,mean_on_time_rate_bp,mean_workload_range_bp,mean_risk_exposure_excess,mean_estimated_cost_paise
+BALANCED_CP_SAT,20,361.4,1857.45,5333.15,211.95,0.0,1780240.25
+CRITICAL_RATIO,20,405.65,2109.85,4599.8,201.45,0.0,1847192.25
+EDD,20,365.9,1362.45,5699.8,227.6,0.0,1715889.5
+FCFS,20,361.45,1464.1,5716.55,216.5,0.0,1744178.5
+MACHINE_CP_SAT,20,359.7,1844.25,5533.15,212.65,0.0,1778373.75
+SPT,20,375.9,1480.25,6233.1,198.65,0.0,1736881.5
+WORKER_CP_SAT,20,359.5,1842.7,5733.15,232.45,0.0,1778253.75

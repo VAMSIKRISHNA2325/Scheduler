@@ -1,0 +1,38 @@
+{
+  "analysis": {
+    "assumptions": "The skewness rule is a transparent distribution screen, not proof of normality. Report effect sizes and confidence intervals, not p-values alone.",
+    "confidenceIntervals": "Two-sided 95% Student-t intervals for means.",
+    "effectSize": "Cohen dz for paired t; rank-biserial for Wilcoxon.",
+    "multipleComparisons": "Holm adjustment within each metric family.",
+    "pairedTests": "Paired t for at least eight matched rows with absolute adjusted skewness no greater than one; otherwise Wilcoxon signed-rank with normal approximation. Difference is BALANCED_CP_SAT minus comparator."
+  },
+  "inputs": {
+    "normal/results.csv": "4c8db75b79e1c253f6ff70b6960a9ed34cd7db7e841b7227f4e386b9d735da4a",
+    "repair/repair_results.csv": "fd4072394c2fbd55a2f11d9623a6bd9ef65f55ff15c1a5d4cd0e9a98a6fc4801",
+    "selected-deterministic/results.csv": "64233aec088bc860fde2aa748fdb84a9746d07a9ef913825866c7f06a1477ccf",
+    "selected-stochastic/results.csv": "37e7837b60493b7b8b0d84cb4558690cfb10cb2153ae8b89b29d575a9e72ab18",
+    "smoke/results.csv": "7d0724307e5cab4e4ca725f63360a71528c5abadf76a1f83b876f0df51b030d1"
+  },
+  "outputs": {
+    "confidence_intervals.csv": "0f5bc54bdb577d0d970231e9fe3e7ebc7141214ed7c35ece8db9e94ea6e6d8b9",
+    "deterministic_stochastic_gap.csv": "d9542b8c1b55a9ca6730d9b20eae843377304fb56abe1c402760ea01dbd95c3c",
+    "deterministic_stochastic_gap.svg": "9d2c45b667cb01c450aa3956cd58f3b6114ce117f880646cd863535dae866199",
+    "deterministic_stochastic_gap_summary.csv": "0fb402148c3762ebde9cf62bf6cb972998503b602633322f915d82feb9646469",
+    "generated_method_table.md": "221194f2de3643b8894cccf6f84eb0bde6a376c0ad15ffc184418b1e4bf65151",
+    "local_vs_full_repair.svg": "298726899125f528c2656430f89bcbec88b90dd3f4296de8ed7dd52bc5e80190",
+    "method_summary.csv": "32e625eeecb1578b4a7669b3f09a74c7416e1ea03c4b238552e86996e6f43001",
+    "method_tradeoff.svg": "e0fe6562503576c25fdc0f63bf6b41728b0d9a7125a00472a146bef968e47f79",
+    "repair_comparison.csv": "cab995c7f9948c969d1e72d18ab15ad6f01f83162a6e2ae9598e5d05ca1d52cc",
+    "repair_summary.csv": "5fae1e937b5cf2f91aa6a010b80f4ce90af4ca92f1c87d2a02d714588a7bfe87",
+    "statistical_tests.csv": "a95ef1d99baf7b3a0e4d3b4a2a65d8d3b2f31d479283c8970151521d515ec84c",
+    "tradeoff_scatter.csv": "0b0d35e26e2edabc4d013dd90502a24ce7feb5751d7afc9c39d45e4019f43829"
+  },
+  "rowCounts": {
+    "allMethodRows": 354,
+    "deterministicRows": 140,
+    "repairRows": 10,
+    "stochasticRows": 140
+  },
+  "schemaVersion": "1.0",
+  "status": "COMPLETE"
+}

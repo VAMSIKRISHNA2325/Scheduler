@@ -1,0 +1,56 @@
+{
+  "baseProblem": "../../tests/fixtures/analytical/03_machine_competition.json",
+  "baseProblemSha256": "6a17447989fc250919157c6d91d30adf85dae3b0035be4101a1dcc2a2c054f10",
+  "configuration": {
+    "baseProblem": "../../tests/fixtures/analytical/03_machine_competition.json",
+    "baseSeed": 12345,
+    "experimentId": "m7-smoke",
+    "methods": [
+      {
+        "algorithm": "EDD",
+        "name": "EDD",
+        "objectiveMode": null
+      },
+      {
+        "algorithm": "CP_SAT",
+        "name": "BALANCED_CP_SAT",
+        "objectiveMode": "BALANCED"
+      }
+    ],
+    "scenarios": [
+      {
+        "dueTightness": "medium",
+        "id": "medium-base",
+        "orderLoad": null,
+        "queueAllowanceMinutes": 60,
+        "workerAvailabilityBp": 10000
+      }
+    ],
+    "schemaVersion": "1.0",
+    "simulation": {
+      "baseSeed": 12345,
+      "executionPolicy": "FOLLOW_PLANNED_RESOURCE_ASSIGNMENT",
+      "fixedDisruptions": [],
+      "processingCvBp": 1500,
+      "processingDistribution": "TRIANGULAR",
+      "replications": 2,
+      "reworkDurationFactorBp": 5000,
+      "reworkProbabilityBp": 0,
+      "schemaVersion": "1.0",
+      "triangularMaxFactorBp": 13000,
+      "triangularMinFactorBp": 8000,
+      "triangularModeFactorBp": 10000
+    },
+    "solverSearchWorkers": 1,
+    "solverTimeLimitSeconds": 2
+  },
+  "configurationSha256": "84c78411660f04b01660794014aa9cc232fd6220762c30e79e63f3d3943d4458",
+  "experimentId": "m7-smoke",
+  "gitSha": "UNAVAILABLE",
+  "ortoolsVersion": "9.15.6755",
+  "rowCount": 4,
+  "schemaVersion": "1.0",
+  "serviceVersion": "0.1.0",
+  "simpyVersion": "4.1.2",
+  "status": "COMPLETE"
+}

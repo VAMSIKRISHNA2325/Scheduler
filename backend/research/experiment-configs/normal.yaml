@@ -1,0 +1,39 @@
+schemaVersion: "1.0"
+experimentId: "m15-normal-triangular"
+baseProblem: "builtin://target"
+baseSeed: 20260810
+solverTimeLimitSeconds: 3
+solverSearchWorkers: 1
+scenarios:
+  - id: "load30-medium"
+    orderLoad: 30
+    dueTightness: "medium"
+    queueAllowanceMinutes: 60
+    workerAvailabilityBp: 10000
+methods:
+  - name: "FCFS"
+    algorithm: "FCFS"
+  - name: "SPT"
+    algorithm: "SPT"
+  - name: "EDD"
+    algorithm: "EDD"
+  - name: "CRITICAL_RATIO"
+    algorithm: "CRITICAL_RATIO"
+  - name: "MACHINE_CP_SAT"
+    algorithm: "CP_SAT"
+    objectiveMode: "DELIVERY_FIRST"
+  - name: "BALANCED_CP_SAT"
+    algorithm: "CP_SAT"
+    objectiveMode: "BALANCED"
+  - name: "WORKER_CP_SAT"
+    algorithm: "CP_SAT"
+    objectiveMode: "HUMAN_FIRST"
+simulation:
+  schemaVersion: "1.0"
+  processingDistribution: "TRIANGULAR"
+  processingCvBp: 1500
+  triangularMinFactorBp: 8000
+  triangularModeFactorBp: 10000
+  triangularMaxFactorBp: 13000
+  replications: 10
+  baseSeed: 20260810
